@@ -1,0 +1,136 @@
+<<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loja de Perfumes</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background-color: #fafafa; color: #333; }
+    header { background-color: #111; color: white; padding: 15px; text-align: center; }
+    header h1 { margin: 0; font-size: 28px; }
+    nav a { color: #f0f0f0; text-decoration: none; margin: 0 15px; }
+    nav a:hover { text-decoration: underline; }
+    .container { width: 90%; margin: 20px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .card { background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 15px; text-align: center; }
+    .card img { width: 100%; border-radius: 12px; }
+    .card h3 { margin: 10px 0; font-size: 20px; }
+    .card p { color: #777; }
+    .btn { display: inline-block; background-color: #111; color: white; padding: 10px 15px; border-radius: 8px; text-decoration: none; margin-top: 10px; cursor: pointer; }
+    .btn:hover { background-color: #444; }
+    footer { background-color: #111; color: white; text-align: center; padding: 15px; margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>✨ Perfumes de Luxo ✨</h1>
+    <nav>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#carrinho">Carrinho</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <!-- Catálogo -->
+  <section id="catalogo" class="container">
+    <div class="card">
+      <img src="https://scentselective.com/wp-content/uploads/2022/06/Yves-Saint-Laurent-Y-EDP-1-1.jpg" alt="Perfume Elegance">
+      <h3>Perfume Elegance</h3>
+      <p>R$ 99,90</p>
+      <button class="btn" onclick="adicionarCarrinho('Perfume Elegance', 99.90)">Adicionar</button>
+    </div>
+
+    <div class="card">
+      <img src="https://matriximportados.com.py/wp-content/uploads/2023/12/15239497457_15234039297_212_Sexy_60mL-700x700.jpg" alt="Perfume 212 sexy">
+      <h3>Perfume 212 Sexy</h3>
+      <p>R$ 79,90</p>
+      <button class="btn" onclick="adicionarCarrinho('Perfume 212 Sexy', 79.90)">Adicionar</button>
+    </div>
+
+    <div class="card">
+      <img src="https://th.bing.com/th/id/OIP.paPWBAJnGTMKgrIucOiGfAHaHa?rs=1&pid=ImgDetMain" alt="Perfume One Million">
+      <h3>Perfume One Million</h3>
+      <p>R$ 79,90</p>
+      <button class="btn" onclick="adicionarCarrinho('Perfume One Million', 79.90)">Adicionar</button>
+    </div>
+  </section>
+
+  <!-- Carrinho -->
+  <section id="carrinho">
+    <h2>🛒 Seu Carrinho</h2>
+    <ul id="listaCarrinho"></ul>
+    <p><b>Total:</b> R$ <span id="total">0.00</span></p>
+    <button class="btn" onclick="finalizarCompra()">Finalizar Compra no WhatsApp</button>
+    <button class="btn" style="background-color:red;" onclick="esvaziarCarrinho()">Esvaziar Carrinho</button>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato">
+    <h2>📩 Fale Conosco</h2>
+    <form>
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" placeholder="Digite seu nome" required>
+
+      <label for="email">E-mail:</label>
+      <input type="email" id="email" placeholder="Digite seu e-mail" required>
+
+      <label for="mensagem">Mensagem:</label>
+      <textarea id="mensagem" rows="4" placeholder="Escreva sua mensagem..." required></textarea>
+
+      <button type="submit">Enviar</button>
+    </form>
+    <p style="margin-top:20px;">
+      Ou fale diretamente pelo WhatsApp:  
+      <a href="https://wa.me/5566984177895" target="_blank">📱 Clique aqui</a>
+    </p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Loja de Perfumes - Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    let carrinho = [];
+    let total = 0;
+
+    function adicionarCarrinho(produto, preco) {
+      carrinho.push({ produto, preco });
+      total += preco;
+      atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+      const lista = document.getElementById("listaCarrinho");
+      lista.innerHTML = "";
+      carrinho.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.produto} - R$ ${item.preco.toFixed(2)}`;
+        lista.appendChild(li);
+      });
+      document.getElementById("total").textContent = total.toFixed(2);
+    }
+
+    function finalizarCompra() {
+      if (carrinho.length === 0) {
+        alert("Seu carrinho está vazio!");
+        return;
+      }
+      let mensagem = "Olá, quero comprar:\n";
+      carrinho.forEach(item => {
+        mensagem += `- ${item.produto} (R$ ${item.preco.toFixed(2)})\n`;
+      });
+      mensagem += `Total: R$ ${total.toFixed(2)}`;
+      let numero = "5566984177895"; // seu número
+      let url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, "_blank");
+    }
+
+    function esvaziarCarrinho() {
+      if (confirm("Tem certeza que deseja esvaziar o carrinho?")) {
+        carrinho = [];
+        total = 0;
+        atualizarCarrinho();
+      }
+    }
+  </script>
+</body>
+</html>
